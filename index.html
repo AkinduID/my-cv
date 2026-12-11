@@ -6,18 +6,51 @@
     <meta name="theme-color" content="#fbfbfa">
     <meta name="description" content="Curriculum Vitae of Akindu Delgahagoda">
     <title>Curriculum Vitae - Akindu Delgahagoda</title>
+    <script>
+        const themeStorageKey = "portfolio-theme";
+        const savedTheme = localStorage.getItem(themeStorageKey);
+        const initialTheme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.classList.toggle("dark", initialTheme === "dark");
+    </script>
     <style>
         :root {
             color-scheme: light;
             --bg: #fbfbfa;
             --fg: #151515;
             --fg-secondary: #4d5257;
+            --muted: #84898f;
             --border: rgba(0, 0, 0, 0.08);
+            --border-strong: rgba(0, 0, 0, 0.13);
             --surface: rgba(0, 0, 0, 0.035);
+            --surface-hover: rgba(0, 0, 0, 0.055);
+            --header-bg: rgba(255, 255, 255, 0.72);
             --inverse-bg: #151515;
             --inverse-fg: #ffffff;
             --grid: rgba(118, 118, 118, 0.055);
             --grid-fine: rgba(75, 125, 180, 0.055);
+            --glow: rgba(96, 165, 250, 0.25);
+            --glow-soft: rgba(59, 130, 246, 0.12);
+            --glow-mid: rgba(125, 180, 250, 0.11);
+        }
+
+        .dark {
+            color-scheme: dark;
+            --bg: #0e0e0d;
+            --fg: #f2f2f0;
+            --fg-secondary: #b0b0ac;
+            --muted: #8a8a86;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.14);
+            --surface: rgba(255, 255, 255, 0.03);
+            --surface-hover: rgba(255, 255, 255, 0.06);
+            --header-bg: rgba(255, 255, 255, 0.03);
+            --inverse-bg: #f2f2f0;
+            --inverse-fg: #0e0e0d;
+            --grid: rgba(170, 170, 170, 0.037);
+            --grid-fine: rgba(118, 173, 255, 0.04);
+            --glow: rgba(56, 189, 248, 0.2);
+            --glow-soft: rgba(37, 99, 235, 0.16);
+            --glow-mid: rgba(29, 78, 216, 0.12);
         }
 
         * { box-sizing: border-box; }
@@ -52,9 +85,9 @@
             z-index: 0;
             inset: 0;
             background:
-                radial-gradient(ellipse 22rem 30rem at 50% -8%, rgba(96, 165, 250, 0.25), transparent 72%),
-                radial-gradient(ellipse 18rem 26rem at 6% 44%, rgba(59, 130, 246, 0.12), transparent 76%),
-                radial-gradient(ellipse 16rem 24rem at 96% 38%, rgba(125, 180, 250, 0.11), transparent 78%);
+                radial-gradient(ellipse 22rem 30rem at 50% -8%, var(--glow), transparent 72%),
+                radial-gradient(ellipse 18rem 26rem at 6% 44%, var(--glow-soft), transparent 76%),
+                radial-gradient(ellipse 16rem 24rem at 96% 38%, var(--glow-mid), transparent 78%);
             content: "";
             pointer-events: none;
         }
@@ -77,10 +110,7 @@
             justify-content: space-between;
             gap: 12px;
             border-bottom: 1px solid var(--border);
-            background: rgba(251, 251, 250, 0.82);
             padding: 0 clamp(12px, 2.4vw, 32px);
-            -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
         }
 
         h1 {
@@ -92,6 +122,40 @@
             letter-spacing: -0.035em;
             white-space: nowrap;
         }
+
+        .header-actions {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 9999px;
+            background: var(--header-bg);
+            color: var(--muted);
+            cursor: pointer;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-hover);
+            color: var(--fg);
+        }
+
+        .theme-toggle svg { width: 16px; height: 16px; }
+        .theme-toggle .sun-icon { display: none; }
+        .dark .theme-toggle .moon-icon { display: none; }
+        .dark .theme-toggle .sun-icon { display: block; }
 
         .download {
             display: inline-flex;
@@ -110,7 +174,7 @@
         }
 
         .download:hover { opacity: 0.86; }
-        a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 
         main {
             display: flex;
@@ -143,13 +207,17 @@
 
         @media (max-width: 600px) {
             .site-header { flex-basis: 52px; gap: 8px; }
+            .header-actions { gap: 6px; }
+            .theme-toggle { width: 34px; height: 34px; }
             .download { min-height: 34px; padding: 0 10px; font-size: 0.7rem; }
             main { padding: 6px; }
         }
 
         @media (max-width: 380px) {
-            h1 { font-size: 0.64rem; }
-            .download { padding: 0 8px; font-size: 0.66rem; }
+            h1 { font-size: 0.58rem; letter-spacing: -0.05em; }
+            .header-actions { gap: 4px; }
+            .theme-toggle { width: 32px; height: 32px; }
+            .download { padding: 0 7px; font-size: 0.64rem; }
         }
     </style>
 </head>
@@ -157,7 +225,18 @@
     <div class="page">
         <header class="site-header">
             <h1>Akindu Delgahagoda - Curriculum Vitae</h1>
-            <a href="akindu_delgahagoda_cv.pdf" download class="download">Download PDF</a>
+            <div class="header-actions">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+                    </svg>
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+                </button>
+                <a href="akindu_delgahagoda_cv.pdf" download class="download">Download PDF</a>
+            </div>
         </header>
 
         <main>
@@ -168,5 +247,24 @@
             </div>
         </main>
     </div>
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+
+        function setTheme(theme) {
+            const isDark = theme === "dark";
+            document.documentElement.classList.toggle("dark", isDark);
+            localStorage.setItem(themeStorageKey, isDark ? "dark" : "light");
+            themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+            themeToggle.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeColor.setAttribute("content", isDark ? "#0e0e0d" : "#fbfbfa");
+        }
+
+        setTheme(initialTheme);
+        themeToggle.addEventListener("click", () => {
+            setTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+        });
+    </script>
 </body>
 </html>
