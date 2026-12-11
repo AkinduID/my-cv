@@ -1,16 +1,31 @@
-%----------HEADING-----------------
-\begin{minipage}{0.75\textwidth}
-    {\Huge \textbf{Akindu Delgahagoda}} \\ [4pt]
-    \large Software Engineer \\ [4pt]
-    \small
-    \href{https://www.linkedin.com/in/akinduid/}{{\color{black}\faLinkedin} linkedin.com/in/akinduid} $|$
-    \href{https://github.com/AkinduID/}{{\color{black}\faGithub} github.com/akinduid } \\ [2pt]
-    \faEnvelope\ \href{mailto:akinduid@gmail.com}{akinduid@gmail.com} $|$
-    \faPhone\ +9471 631 2630
-\end{minipage}
-\hfill
-\begin{minipage}{0.2\textwidth}
-    \begin{flushright}
-        \includegraphics[width=2.5cm]{profile-image.jpeg}
-    \end{flushright}
-\end{minipage}
+%---------- Heading (light full-width banner, circular photo) ----------
+\vspace*{-0.5in}% pull the banner up to the top edge of the page
+\noindent\hspace*{-0.5in}%
+\colorbox{headbg}{%
+  \begin{minipage}[c]{\paperwidth}
+    \vspace{12pt}
+    \hspace*{0.5in}%
+    \begin{minipage}[c]{2.9cm}
+      \begin{tikzpicture}
+        \begin{scope}
+          \clip (0,0) circle (1.3cm);
+          \node at (0,0) {\includegraphics[width=3.4cm]{cv-image.jpeg}};
+        \end{scope}
+        \draw[accent, line width=1.6pt] (0,0) circle (1.3cm);
+      \end{tikzpicture}
+    \end{minipage}\hspace{14pt}%
+    \begin{minipage}[c]{\dimexpr\paperwidth-1in-2.9cm-14pt\relax}
+      {\Huge \textbf{\color{accent}Akindu Delgahagoda}} \\[3pt]
+      {\large Software Engineer} \\[3pt]
+      {\color{accent}\rule{\linewidth}{0.7pt}} \\[5pt]
+      \small
+      \textbf{Phone:} +94 71 631 2630 \sep
+      \textbf{Email:} \href{mailto:akinduid@gmail.com}{akinduid@gmail.com} \sep
+      \textbf{Location:} Colombo, Sri Lanka \\[3pt]
+      \textbf{LinkedIn:} \href{https://www.linkedin.com/in/akinduid/}{linkedin.com/in/akinduid} \sep
+      \textbf{GitHub:} \href{https://github.com/AkinduID/}{github.com/AkinduID} \sep
+      \textbf{Website:} \href{https://akinduid.github.io}{akinduid.github.io}
+    \end{minipage}
+    \vspace{12pt}
+  \end{minipage}}
+\par\vspace{2pt}

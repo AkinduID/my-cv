@@ -1,94 +1,84 @@
-\documentclass[a4paper,20pt]{article}
-\usepackage{graphicx}
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[pdftex]{hyperref}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usepackage{multicol}
-\usepackage{blindtext}
-\usepackage{tabularx}
-\usepackage{graphicx}
-\usepackage{comment}
-\usepackage{fontawesome} % Ensure this package is installed
-\usepackage{longtable}
+\documentclass[a4paper,10pt]{article}
+
+% ---------- Packages ----------
 \usepackage[margin=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{cmap}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{accent}{RGB}{31,78,121}
+\definecolor{headbg}{RGB}{242,247,252}
+\definecolor{ink}{RGB}{33,43,58}         % body text
+\definecolor{muted}{RGB}{85,98,115}      % dates, locations, page number
+\definecolor{ruleblue}{RGB}{150,178,210} % section underline
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{enumitem}
+\usepackage{fontawesome}   % social / contact icons
+\usepackage{fancyhdr}
+\usepackage[hidelinks,pdftitle={Akindu Delgahagoda - CV},pdfauthor={Akindu Delgahagoda}]{hyperref}
+\usepackage{graphicx}
+\usepackage{tikz}
 
-\newcommand{\ExternalLink}{\textcolor{black}{\faExternalLink}}
-
+% ---------- Page style ----------
 \pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot[R]{\small\thepage}
+\fancyhf{}
+\fancyfoot[R]{\small\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
 \urlstyle{rm}
-
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{0pt}
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-10pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+% ---------- Section headings (all section spacing lives here) ----------
+\newcommand{\sectiontitlewithrule}[1]{\MakeUppercase{#1}\hspace{0.7em}{\color{ruleblue}\leaders\hrule height 0.8pt\hfill\kern0pt}}
+\titleformat{\section}{\color{accent}\bfseries\raggedright\large}{}{0em}{\sectiontitlewithrule}[\vspace{-4pt}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
 
-%-------------------------
-% Custom commands
+% ---------- Custom commands ----------
+\newcommand{\ExternalLink}{\textcolor{black}{\faExternalLink}}
+\newcommand{\sep}{\unskip\ $|$\ }
 
-\newcommand{\resumeItem}[2]{
-  \item[]\small{
-    \textbf{#1}{: #2 \vspace{-2pt}}
-  }
-}
-
-\newcommand{\resumeItemWithoutTitle}[1]{
-  \item\small{
-    {\vspace{-2pt}}
-  }
-}
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item[]
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-      \textit{#3} & \textit{#4} \\
-    \end{tabular*}\vspace{-5pt}
-}
-
-\newcommand{\resumeSubheadingN}[2]{
-  \vspace{-1pt}\item[]
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & #2 \\
-    \end{tabular*}\vspace{-5pt}
-}
-
-\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-3pt}}
-
-% \renewcommand{\labelitemi}{\textbullet}
-\renewcommand{\labelitemii}{\textbullet}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+% Outer list: one entry per job / project / degree
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt,label={},itemsep=4pt,topsep=0pt,parsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-%-----------------------------
-%%%%%%  CV STARTS HERE  %%%%%%
+% Entry header: #1 title, #2 right-aligned info, #3 italic subtitle, #4 italic right subtitle
+\newcommand{\resumeSubheading}[4]{%
+  \item[]\begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textcolor{muted}{#2} \\
+    \textcolor{accent}{\textit{#3}} & \textcolor{muted}{\textit{#4}}
+  \end{tabular*}\vspace{-1pt}}
 
+% Single-line entry header
+\newcommand{\resumeSubheadingN}[2]{%
+  \item[]\begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & \textcolor{muted}{#2}
+  \end{tabular*}\vspace{-1pt}}
+
+% Inner bullet list
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=1.4em,label=\textcolor{accent}{\textbullet},itemsep=1pt,topsep=2pt,parsep=0pt,partopsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+% "Label: text" line, used in Skills
+\newcommand{\resumeItem}[2]{\item[]\textbf{\color{accent}#1}: #2}
+
+% ---------- CV ----------
 \begin{document}
+\color{ink}
 
 \input{sections/heading.tex}
 \input{sections/personal_statement.tex}
 \input{sections/education.tex}
 \input{sections/professional_experience.tex}
-\input{sections/skills.tex}
 \input{sections/projects.tex}
+\input{sections/skills.tex}
 \input{sections/certifications.tex}
 \input{sections/extracurricular.tex}
 \input{sections/awards.tex}
