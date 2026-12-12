@@ -3,10 +3,10 @@
 \resumeSubHeadingListStart
     \resumeSubheading
     {FloodNex \href{https://github.com/AkinduID/Disaster-Risk-Monitoring-Using-Satellite-Imagery}{\faGithub}}{Nov 2026 -- Present}
-    {Python \sep FastAPI \sep Streamlit \sep ONNX Runtime}{Personal Project}
+    {Python \sep FastAPI \sep Streamlit \sep ONNX}{Personal Project}
   \resumeItemListStart
     \item Web application that maps flood extent and flooded area for a selected region from Satellite imagery using Deep Learning.
-    \item Built the end-to-end pipeline: scene download from the Copernicus Data Space API, preprocessing, tiling and stitching of large scenes, and ONNX inference with a U-Net (ResNet-18) model.
+    \item Built the end-to-end pipeline: scene download from the Satellite imagery API, preprocessing, tiling and stitching of large scenes, and ONNX inference with a U-Net (ResNet-18) model.
     \item Evaluated predictions against ground-truth masks and raised IoU from 0.35 to 0.46 by tuning the decision threshold.
   \resumeItemListEnd
 
@@ -16,8 +16,7 @@
   \resumeItemListStart
     \item Autonomous UAV with a GPU-accelerated visual--inertial navigation system (VINS) running on an NVIDIA Jetson Orin NX, enabling localization in GPS-denied environments.
     \item Interfaced Intel RealSense D455 and Orbbec Gemini 2L cameras with ROS2 to provide visual and depth data for state estimation.
-    % TODO: replace with what you built or measured (accuracy, drift, flight tests)
-    \item Investigated deep learning-based image enhancement to improve visual odometry in low-light conditions.
+    \item Achieved centimeter-level localization accuracy with high visual tracking speeds suitable for real-time operation.
   \resumeItemListEnd
 
   \resumeSubheading
@@ -25,8 +24,7 @@
     {C++ \sep CMake \sep GitHub Actions}{LSEG C++ Workshop Project (Group)}
   \resumeItemListStart
     \item Simplified stock exchange system that reads orders from CSV, matches them with price--time priority and writes execution reports.
-    % TODO: say which Universitys you personally built (matching engine, validation, CSV I/O, tests)
-    \item Implemented order validation, per-instrument order books and full, partial and multi-level matching, with unit and integration tests and GitHub Actions CI.
+    \item Implemented Order input, order validation, execution report generation, unit and integration tests, Github Actions pipeline.
     \item Currently adding \textbf{multithreaded} order processing to improve throughput.
   \resumeItemListEnd
 
@@ -35,17 +33,26 @@
     {VHDL \sep Xilinx Vivado \sep Nexys A7 FPGA}{University Project (Group)}
   \resumeItemListStart
     \item Real-time hardware-accelerated audio visualizer performing FFT analysis and VGA rendering on an FPGA.
-    \item Streamed audio input over UART and explored I2S microphone capture as an alternative.
-    \item Deployed on a Nexys A7 board with low-latency processing and synchronized audio playback.
+    \item Developed the UART audio receiver used in the final system and prototyped an I2S alternative.
+    \item Deployed on a Nexys A7 board and achieved low-latency processing and synchronized audio playback.
+  \resumeItemListEnd
+
+  \resumeSubheading
+    {QUOT3D -- Automated 3D Printing Quotations}{Jan 2025 -- Jun 2025}
+    {Python \sep FastAPI \sep Docker}{University Project (Group)}
+  \resumeItemListStart
+    \item Web platform that generates instant quotations from uploaded 3D models by slicing them.
+    \item Developed the backend service that analyzes model files and extracts pricing metrics.
+    \item Enabled vendor-configurable quotation generation, reducing manual communication.
   \resumeItemListEnd
 
   \resumeSubheading
     {FazeTrak -- Smart Webcam \href{https://github.com/AkinduID/FazeTrak}{\faGithub}}{Jul 2024 -- Nov 2024}
     {Python \sep C++ \sep OpenCV \sep PyQt \sep ESP32}{University Project (Individual)}
   \resumeItemListStart
-    \item Smart webcam with face recognition, gesture-based face locking and real-time pan--tilt tracking.
-    \item Built the computer vision pipeline, servo control logic and PyQt desktop application.
-    \item Streams video to other applications through the OBS Virtual Camera driver.
+    \item A plug-and-play smart webcam with a companion desktop software, providing AI face tracking.
+    \item Developed the computer vision pipeline, servo control logic, usb device detection and PyQt desktop application.
+    \item Achieved gesture based control, real-time face tracking and video streaming to virtual camera to be used by other applications.
   \resumeItemListEnd
 
   \resumeSubheading
@@ -53,18 +60,8 @@
     {C++ \sep ESP32 \sep Raspberry Pi \sep Python \sep FastAPI}{Competition Project (Group)}
   \resumeItemListStart
     \item Industrial IoT system that detects machinery faults from acoustic signals using machine learning.
-    \item Led deployment of the ML models on a Raspberry Pi and the embedded system integration.
-    % TODO: add detection accuracy if you have it
+    \item Deployed the ML models on a Raspberry Pi and integrated with the ESP32 data acquisition.
     \item Validated fault detection on a drill machine with the prototype.
-  \resumeItemListEnd
-
-  \resumeSubheading
-    {QUOT3D -- Automated 3D Printing Quotations}{Jan 2025 -- Jun 2025}
-    {Python \sep FastAPI \sep Docker \sep Git}{University Project (Group)}
-  \resumeItemListStart
-    \item Web platform that generates instant quotations from uploaded 3D models by slicing them.
-    \item Developed the backend service that analyzes model files and extracts pricing metrics.
-    \item Enabled vendor-configurable quotation generation, reducing manual communication.
   \resumeItemListEnd
 
   \resumeSubheadingN{Earlier Projects}{}
