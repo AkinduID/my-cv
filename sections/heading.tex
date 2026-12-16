@@ -1,5 +1,5 @@
 %---------- Heading (light full-width banner, circular photo) ----------
-\vspace*{-0.5in}% pull the banner up to the top edge of the page
+\vspace*{-0.65in}% pull the banner up to the top edge of the page
 \noindent\hspace*{-0.5in}%
 \colorbox{headbg}{%
   \begin{minipage}[c]{\paperwidth}
@@ -9,16 +9,17 @@
       \begin{tikzpicture}
         \begin{scope}
           \clip (0,0) circle (1.3cm);
-          \node at (0,0) {\includegraphics[width=3.4cm]{cv-image.jpeg}};
+          \node at (0,0) {\includegraphics[width=2.7cm]{cv-image.jpeg}};
         \end{scope}
         \draw[accent, line width=1.6pt] (0,0) circle (1.3cm);
       \end{tikzpicture}
     \end{minipage}\hspace{14pt}%
     \begin{minipage}[c]{\dimexpr\paperwidth-1in-2.9cm-14pt\relax}
-      {\Huge \textbf{\color{accent}Akindu Delgahagoda}} \\[3pt]
-      {\large Software Engineer} \\[3pt]
-      {\color{accent}\rule{\linewidth}{0.7pt}} \\[5pt]
+      {\Huge \textbf{\color{accent}Akindu Delgahagoda}} \\[0pt]
+      {\large Software Engineer} \\[0pt]
+      {\color{accent}\rule{\linewidth}{0.7pt}} \\[2pt]
       \small
+      \setlength{\baselineskip}{10pt}
       \textbf{Phone:} +94 71 631 2630 \sep
       \textbf{Email:} \href{mailto:akinduid@gmail.com}{akinduid@gmail.com} \sep
       \textbf{Location:} Colombo, Sri Lanka \\[3pt]
@@ -29,3 +30,4 @@
     \vspace{12pt}
   \end{minipage}}
 \par\vspace{2pt}
+
