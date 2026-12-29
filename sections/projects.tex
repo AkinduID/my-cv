@@ -24,8 +24,8 @@
     {C++ \sep CMake \sep GitHub Actions}{LSEG C++ Workshop Project (Group)}
   \resumeItemListStart
     \item Simplified stock exchange system that reads orders from CSV, matches them with price--time priority and writes execution reports.
-    \item Implemented Order input, order validation, execution report generation, unit and integration tests, Github Actions pipeline.
-    \item Currently adding \textbf{multithreaded} order processing to improve throughput.
+    \item Implemented order input, order validation, execution report generation with unit and integration tests.
+    \item Redesigned the engine as a multithreaded streaming pipeline, cutting end-to-end time for 1M orders from $\sim$7\,s to under 2 s and peak memory from $\sim$1\,GB to under 100 MB.
   \resumeItemListEnd
 
   \resumeSubheading
